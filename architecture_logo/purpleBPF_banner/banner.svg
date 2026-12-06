@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="PurpleBPF — one coverage_loop round: attack, sync, coverage, test">
+  <title>PurpleBPF</title>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0" stop-color="#1A0B10"/>
+      <stop offset="0.45" stop-color="#151129"/>
+      <stop offset="1" stop-color="#08132A"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#534AB7" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#534AB7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" x2="1">
+      <stop offset="0" stop-color="#F6B9A2"/>
+      <stop offset="0.5" stop-color="#D3CFFA"/>
+      <stop offset="1" stop-color="#A6CDF4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1278" height="318" rx="12" fill="url(#bg)" stroke="#2C2745"/>
+  <rect x="1" y="44" width="1278" height="275" fill="url(#grid)"/>
+  <path d="M1 44 V13 Q1 1 13 1 H1267 Q1279 1 1279 13 V44 Z" fill="#17142A"/>
+  <line x1="1" y1="44" x2="1279" y2="44" stroke="#2C2745"/>
+  <circle cx="26" cy="23" r="6.5" fill="#E0603A"/>
+  <circle cx="48" cy="23" r="6.5" fill="#8C83F0"/>
+  <circle cx="70" cy="23" r="6.5" fill="#3D8FE0"/>
+  <text x="640.0" y="28" text-anchor="middle" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="13" fill="#8E8AA8">purpleBPF/purplebpf — dagster dev</text>
+  <line x1="600" y1="64" x2="600" y2="296" stroke="#2C2745"/>
+
+  <!-- left: identity -->
+  <circle cx="122" cy="168" r="96" fill="url(#halo)">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(70 104) scale(1.13)">
+    <path d="M46 4 L82 16 L82 50 C82 78 63 96 46 104 C29 96 10 78 10 50 L10 16 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M46 4 L82 16 L82 50 C82 78 63 96 46 104 Z" fill="#CECBF6" opacity="0.55"/>
+    <path d="M28 46 C37 46 37 64 46 64 C55 64 55 46 64 46" fill="none" stroke="#534AB7" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="28" cy="46" r="4.5" fill="#D85A30"/>
+    <circle cx="64" cy="46" r="4.5" fill="#378ADD"/>
+    <circle cx="46" cy="64" r="5" fill="#534AB7"/>
+    <circle cx="46" cy="64" r="5" fill="none" stroke="#534AB7" stroke-width="1.6">
+      <animate attributeName="r" values="5;20" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <text x="232" y="148" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="50" font-weight="800" letter-spacing="-1.2" fill="url(#title)">PurpleBPF</text>
+  <text x="234" y="190" font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="30" font-weight="700" fill="#FFFFFF">purplebpf/</text>
+  <rect x="420" y="168" width="15" height="26" fill="#D3CFFA">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite" calcMode="discrete"/>
+  </rect>
+  <text x="234" y="232" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif" font-size="16" fill="#C3BFDD">공격 생성 → 실행 → eBPF 탐지 → 커버리지 측정</text>
+  <g font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="12" font-weight="700">
+    <rect x="234" y="250" width="110" height="24" rx="4" fill="#E0603A" fill-opacity="0.15" stroke="#E0603A" stroke-opacity="0.5"/>
+    <text x="289" y="266" text-anchor="middle" fill="#F6B9A2">offense</text>
+    <rect x="352" y="250" width="104" height="24" rx="4" fill="#3D8FE0" fill-opacity="0.15" stroke="#3D8FE0" stroke-opacity="0.5"/>
+    <text x="404" y="266" text-anchor="middle" fill="#A6CDF4">defense</text>
+    <rect x="464" y="250" width="100" height="24" rx="4" fill="#8C83F0" fill-opacity="0.18" stroke="#8C83F0" stroke-opacity="0.6"/>
+    <text x="514" y="266" text-anchor="middle" fill="#D3CFFA">measure</text>
+  </g>
+
+  <!-- right: tree output, typed line by line -->
+  <g font-family="'SFMono-Regular', 'JetBrains Mono', Consolas, 'Liberation Mono', Menlo, 'D2Coding', monospace" font-size="15" xml:space="preserve" style="white-space:pre">
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.000;0.020;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="96" fill="#D3CFFA" font-weight="700">$ dagster job execute -j coverage_loop</text></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.050;0.070;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="126" fill="#F6B9A2" font-weight="700">&gt; run_attack_round</text><text x="1240" y="126" text-anchor="end" fill="#8E8AA8">generate · validate · execute</text></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.100;0.120;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="156" fill="#A6CDF4" font-weight="700">&gt; sync_iceberg</text><text x="1240" y="156" text-anchor="end" fill="#8E8AA8">detections → iceberg</text></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.150;0.170;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="186" fill="#D3CFFA" font-weight="700">&gt; run_coverage_dbt</text><text x="1240" y="186" text-anchor="end" fill="#8E8AA8">coverage · recall_by_round</text></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.200;0.220;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="216" fill="#D3CFFA" font-weight="700">&gt; test_coverage_dbt</text><text x="1240" y="216" text-anchor="end" fill="#8E8AA8">detects ≤ shots</text></g>
+    <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.250;0.270;0.92;1" dur="9.0s" repeatCount="indefinite"/><text x="640" y="246" fill="#FFFFFF" font-weight="700">✓ round complete</text><text x="1240" y="246" text-anchor="end" fill="#D3CFFA">FN → next GraphRAG target</text></g>
+    <rect x="640" y="260" width="9" height="19" fill="#D3CFFA" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;1;0;1;0" keyTimes="0;0.300;0.310;0.400;0.500;0.600;0.700;1" dur="9.0s" repeatCount="indefinite" calcMode="discrete"/>
+    </rect>
+  </g>
+</svg>

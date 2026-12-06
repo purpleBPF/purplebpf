@@ -1,22 +1,27 @@
 <p align="center">
-  <img src="architecture_logo/purpleBPF_logo/logo-wordmark.svg" width="420" alt="PurpleBPF">
+  <img src="architecture_logo/purpleBPF_banner/banner.svg" width="100%" alt="PurpleBPF — one coverage_loop round: attack, sync, coverage, test"/>
 </p>
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ root@purplebpf:~$ whoami                                             │
-│ > self-evolving coverage loop for container runtime                  │
-│                                                                        │
-│ [ RED × BLUE = PURPLE ]   [ eBPF-POWERED ]   [ CLOSED LOOP ]         │
-└──────────────────────────────────────────────────────────────────────┘
-```
+<p align="center">
+  <a href="#-0x04--클론-후-지침"><code>pip install -e .</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF/docs"><code>cd ~/docs</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF/docs/blob/main/architecture/README.md"><code>cat architecture.md</code></a>&nbsp;&nbsp;
+  <a href="https://github.com/purpleBPF"><code>cd ~/purpleBPF</code></a>
+</p>
 
-![status](https://img.shields.io/badge/STATUS-RESEARCH_PROTOTYPE-00ff41?style=for-the-badge&labelColor=000000)
-![platform](https://img.shields.io/badge/PLATFORM-macOS_%2B_Lima_VM-00ff41?style=for-the-badge&labelColor=000000)
-![python](https://img.shields.io/badge/PYTHON-3.10%2B-00ff41?style=for-the-badge&labelColor=000000)
-![kernel](https://img.shields.io/badge/KERNEL-eBPF_%2F_Tetragon-00ff41?style=for-the-badge&labelColor=000000)
+<p align="center">
+  <img src="https://img.shields.io/badge/status-research%20prototype-8C83F0?style=flat-square&labelColor=1B1436" alt="status: research prototype"/>
+  <img src="https://img.shields.io/badge/platform-macOS%20%2B%20Lima%20VM-E0603A?style=flat-square&labelColor=22090A" alt="platform: macOS + Lima VM"/>
+  <img src="https://img.shields.io/badge/kernel-eBPF%20%2F%20Tetragon-3D8FE0?style=flat-square&labelColor=06162E" alt="kernel: eBPF / Tetragon"/>
+  <img src="https://img.shields.io/badge/python-3.10%2B-8C83F0?style=flat-square&labelColor=1B1436" alt="python 3.10+"/>
+  <img src="https://img.shields.io/badge/license-MIT-C3BFDD?style=flat-square&labelColor=1B1436" alt="license: MIT"/>
+</p>
 
----
+```console
+$ whoami
+> self-evolving coverage loop for container runtime
+> [ RED × BLUE = PURPLE ]  [ eBPF-POWERED ]  [ CLOSED LOOP ]
+```
 
 ## [ 0x00 ] 프로젝트 개요
 
@@ -71,6 +76,13 @@ Docker Desktop만으로는 이 프로젝트가 성립하지 않는다. Tetragon�
 
 ### 핵심 루프
 
+<p align="center">
+  <img src="architecture_logo/purpleBPF_banner/loop.svg" width="100%" alt="Generate → Validate → Execute → Detect → Measure → FN 재겨냥"/>
+</p>
+
+<details>
+<summary><strong>단계별 텍스트 버전 펼치기</strong></summary>
+
 ```
 1. ATT&CK 지식그래프 기반 GraphRAG + gemma가 공격 체인을 생성한다
         │
@@ -92,6 +104,8 @@ Docker Desktop만으로는 이 프로젝트가 성립하지 않는다. Tetragon�
         │
         └──────────────► (1로 순환)
 ```
+
+</details>
 
 1~5는 Dagster(`coverage_loop`)가 사람 개입 없이 라운드마다 자동으로 돈다. 6의 재겨냥·룰 보강은 현재 사람이 Grafana와 대시보드를 보고 판단한다 — 이 지점을 완전 자동 루프로 닫는 것이 다음 로드맵이다.
 
@@ -212,7 +226,17 @@ dagster dev -f orchestration/definitions.py
 
 ## [ 0x05 ] 팀원
 
-4인 팀이 파이프라인을 두 축으로 나눠 맡는다.
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/galgalrobot"><img src="https://avatars.githubusercontent.com/u/113568273?v=4&s=120" width="80" alt="galgalrobot"/><br/><sub><b>권준희</b><br/>@galgalrobot</sub></a></td>
+    <td align="center"><a href="https://github.com/chlgmltn"><img src="https://avatars.githubusercontent.com/u/133852698?v=4&s=120" width="80" alt="chlgmltn"/><br/><sub><b>최희수</b><br/>@chlgmltn</sub></a></td>
+    <td align="center"><a href="https://github.com/stacknoah"><img src="https://avatars.githubusercontent.com/u/98939393?v=4&s=120" width="80" alt="stacknoah"/><br/><sub><b>송재우</b><br/>@stacknoah</sub></a></td>
+    <td align="center"><a href="https://github.com/phw0773"><img src="https://avatars.githubusercontent.com/u/165365821?v=4&s=120" width="80" alt="phw0773"/><br/><sub><b>박혜원</b><br/>@phw0773</sub></a></td>
+    <td align="center"><a href="https://github.com/jeun66"><img src="https://avatars.githubusercontent.com/u/161836293?v=4&s=120" width="80" alt="jeun66"/><br/><sub><b>송정은</b><br/>@jeun66</sub></a></td>
+  </tr>
+</table>
+
+팀이 파이프라인을 두 축으로 나눠 맡는다.
 
 | 담당 영역 | 역할 |
 |---|---|
@@ -221,7 +245,7 @@ dagster dev -f orchestration/definitions.py
 
 ---
 
-## ⚠️ 협업 규칙
+## [ 0x06 ] 협업 규칙
 
 > **🚫 main 브랜치에 직접 push하는 것을 절대 금지한다.**
 >
@@ -239,7 +263,7 @@ git push origin feature/작업명
 | `feature/기능명` | 새로운 기능 개발 |
 | `fix/버그명` | 버그 수정 |
 
-## 디렉토리 구조
+## [ 0x07 ] 디렉토리 구조
 
 ```
 PurpleBPF/
@@ -252,11 +276,12 @@ PurpleBPF/
 ├── dbt/                # staging/intermediate/marts 데이터 변환 모델
 ├── orchestration/      # Dagster 에셋 정의 (coverage_loop, chain_dashboard)
 ├── infra/              # compose(postgres·neo4j·grafana), terraform 등 인프라 설정
-└── architecture_logo/  # 아키텍처 다이어그램 소스와 이미지
+└── architecture_logo/  # 아키텍처 다이어그램 · 로고 · README 배너(purpleBPF_banner)
 ```
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│ root@purplebpf:~$ _                                                  │
-└──────────────────────────────────────────────────────────────────────┘
-```
+---
+
+<p align="center">
+  <img src="architecture_logo/purpleBPF_logo/logo-wordmark.svg" width="220" alt="PurpleBPF"/><br/>
+  <sub><code>root@purplebpf:~$ attack | detect | measure | retarget</code></sub>
+</p>
